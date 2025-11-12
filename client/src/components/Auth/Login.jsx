@@ -1,24 +1,31 @@
 import "./Auth.css";
 import { useForm } from "react-hook-form";
 import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
 const Login = () => {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
   const submitCall = async (data) => {
-    // console.log(data);
+    console.log(data);
     try {
-      //   const response = await axios.post(
-      //     "http://localhost:3000/api/auth/register",
-      //     data
-      //   );
-      //   if (response.status == 201) {
-      //     alert("Registration Sucessfull!");
-      //   }
+      const response = await axios.post(
+        "http://localhost:3000/api/auth/login",
+        data,
+        {
+          withCredentials: true,
+        }
+      );
+      if (response.status == 200) {
+        alert("Login Sucessfull!");
+        navigate("/userDetails");
+      }
     } catch (error) {
       console.log(error);
+      alert(error);
     }
   };
   return (
@@ -71,7 +78,12 @@ const Login = () => {
           <button type="submit" className="submitButton">
             Login
           </button>
-          <p className="toggleText">Already have an account?Register</p>
+          <p className="toggleText">
+            Already have an account?
+            <Link to="/register" className="toggleLink">
+              Register
+            </Link>
+          </p>
         </form>
       </div>
     </>

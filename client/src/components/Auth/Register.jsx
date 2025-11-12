@@ -1,6 +1,7 @@
 import "./Auth.css";
 import { useForm } from "react-hook-form";
 import axios from "axios";
+import { Link } from "react-router-dom";
 const Register = () => {
   const {
     register,
@@ -105,7 +106,12 @@ const Register = () => {
           <button type="submit" className="submitButton">
             Register
           </button>
-          <p className="toggleText">Already have an account?Login</p>
+          <p className="toggleText">
+            Already have an account?
+            <Link to="/login" className="toggleLink">
+              Login
+            </Link>
+          </p>
         </form>
       </div>
     </>
