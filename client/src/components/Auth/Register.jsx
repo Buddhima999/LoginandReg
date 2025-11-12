@@ -1,8 +1,9 @@
 import "./Auth.css";
 import { useForm } from "react-hook-form";
 import axios from "axios";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 const Register = () => {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -17,6 +18,7 @@ const Register = () => {
       );
       if (response.status == 201) {
         alert("Registration Sucessfull!");
+        navigate("/login");
       }
     } catch (error) {
       console.log(error);
