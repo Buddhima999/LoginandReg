@@ -32,7 +32,7 @@ const Login = () => {
     <>
       <div className="authContainer">
         <form className="authForm" onSubmit={handleSubmit(submitCall)}>
-          <h2 className="authTitle">Create an Account</h2>
+          <h2 className="authTitle">Login</h2>
 
           <div className="inputGroup">
             <label htmlFor="email" className="label">
