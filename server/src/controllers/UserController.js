@@ -13,7 +13,7 @@ export const registerUser = async (req, res) => {
         if(existingUser){
             return res.status(400).json({message:"Email already Exist"})
         }
-        const hashpassword=await bcrypt.hash(password,20);
+        const hashpassword=await bcrypt.hash(password,10);
         const user = new User({
             name,
             email,
