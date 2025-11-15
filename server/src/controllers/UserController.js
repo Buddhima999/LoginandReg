@@ -37,11 +37,11 @@ export const loginUser=async(req,res)=>{
         }
         const user=await User.findOne({email})
         if(!user){
-            return res.status(400).json({message:"User not exists"})
+            return res.status(400).json({message:"User not exists...Please Register.."})
         }
         const isMatch=await bcrypt.compare(password,user.password);
         if(!isMatch){
-            return res.status(400).json({message:"Invalid password"});
+            return res.status(400).json({message:"Invalid password..."});
         }
         const token=jwt.sign({userID:user._id},process.env.JWT_SECRET,{expiresIn:"1d"});
         res.cookie("token",token,{

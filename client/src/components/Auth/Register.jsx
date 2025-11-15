@@ -27,7 +27,11 @@ const Register = () => {
   return (
     <>
       <div className="authContainer">
-        <form className="authForm" onSubmit={handleSubmit(submitCall)}>
+        <form
+          className="authForm"
+          onSubmit={handleSubmit(submitCall)}
+          autocomplete="off"
+        >
           <h2 className="authTitle">Create an Account</h2>
           <div className="inputGroup">
             <label htmlFor="name" className="label">

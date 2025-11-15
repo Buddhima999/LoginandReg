@@ -25,13 +25,17 @@ const Login = () => {
       }
     } catch (error) {
       console.log(error);
-      alert(error);
+      alert(error.response.data.message);
     }
   };
   return (
     <>
       <div className="authContainer">
-        <form className="authForm" onSubmit={handleSubmit(submitCall)}>
+        <form
+          className="authForm"
+          onSubmit={handleSubmit(submitCall)}
+          autocomplete="off"
+        >
           <h2 className="authTitle">Login</h2>
 
           <div className="inputGroup">
